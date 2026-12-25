@@ -1,73 +1,109 @@
-# NH-44 Journey Explorer
+<div align="center">
 
-An interactive web experience tracing **National Highway 44** — India's
-longest national highway and the backbone of the North–South Corridor —
-from **Srinagar to Kanyakumari**: roughly **4,112 km**, 12 states, and
-about 60 hours of driving.
+# 🛣️ NH-44 Journey Explorer
+
+### One road. Twelve states. Srinagar to Kanyakumari.
+
+An interactive journey along **National Highway 44** — India's longest
+national highway and the backbone of the North–South Corridor.
+
+[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-Visit_Site-ff7a18?style=for-the-badge)](https://mdabdulbasheed.github.io/NH44/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#-tech-stack)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#-tech-stack)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#-tech-stack)
+[![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)](#-tech-stack)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge)](LICENSE)
 
 ![Telangana, one of the states along NH-44](images/Telangana.jpg)
 
-## Features
+| 🛣️ Distance | 🗺️ States | ⏱️ Driving Time | 💰 Est. Toll |
+|:---:|:---:|:---:|:---:|
+| **4,112 km** | **12** | **~60 hours** | **₹3,000–4,000** |
 
-- **Interactive route map** (Leaflet.js + OpenStreetMap) with the NH-44
-  corridor drawn from Srinagar to Kanyakumari, click-to-activate so it
-  never hijacks page scrolling
-- **States & capitals table** covering all 12 states/UTs on the route,
-  each with its specialties and a short description
-- **Live search** to filter states instantly
-- **State detail modal** — click any row for a photo and highlights
-- **Journey timeline** of major milestones: Srinagar → Chandigarh →
-  Delhi → Gwalior → Nagpur → Hyderabad → Bengaluru → Kanyakumari
-- **Toll & travel cost estimate** for the full corridor
-  (approximately ₹3,000–₹4,000 for a car)
-- **Major rest stops & cities** along the way
+**Srinagar → Delhi → Nagpur → Hyderabad → Bengaluru → Kanyakumari**
 
-## The route
+</div>
 
-Jammu & Kashmir · Himachal Pradesh · Punjab · Haryana · Delhi ·
-Uttar Pradesh · Madhya Pradesh · Maharashtra · Telangana ·
-Andhra Pradesh · Karnataka · Tamil Nadu
+---
 
-## Tech stack
+## ✨ Features
 
-- HTML5, CSS3, vanilla JavaScript (no build step, no framework)
-- [Leaflet.js](https://leafletjs.com/) for the map,
-  [OpenStreetMap](https://www.openstreetmap.org/) tiles
-- Deployable as-is on GitHub Pages
+- 🗺️ **Interactive route map** — Leaflet + OpenStreetMap, with the NH-44
+  corridor drawn from Srinagar to Kanyakumari and click-to-activate
+  scrolling protection
+- 🏙️ **States & capitals explorer** — all 12 states/UTs with specialties
+  and descriptions, in a searchable table
+- 🔍 **Live search** — filter states and capitals as you type
+- 🖼️ **State detail cards** — click any state for its photo and highlights
+- 🧭 **Journey timeline** — the major milestones from north to south
+- 💰 **Toll & travel estimate** — approximate full-corridor cost for a car
+- 🛑 **Rest stops & cities** — where to pause along the way
+- 📱 **Responsive design** — works on phone, tablet, and desktop
 
-## Run it locally
+## 🗺️ The Route
+
+> Jammu & Kashmir · Himachal Pradesh · Punjab · Haryana · Delhi ·
+> Uttar Pradesh · Madhya Pradesh · Maharashtra · Telangana ·
+> Andhra Pradesh · Karnataka · Tamil Nadu
+
+<div align="center">
+
+| Jammu & Kashmir | Delhi | Karnataka | Tamil Nadu |
+|:---:|:---:|:---:|:---:|
+| ![Jammu and Kashmir](images/JammuandKashmir.jpg) | ![New Delhi](images/NewDelhi.jpg) | ![Karnataka](images/Karnataka.jpg) | ![Tamil Nadu](images/Tamilnadu.jpg) |
+
+</div>
+
+## 🚀 Quick Start
+
+**Just visit the live site:** 👉 **[mdabdulbasheed.github.io/NH44](https://mdabdulbasheed.github.io/NH44/)**
+
+Or run it locally — no build step, no framework:
 
 ```bash
 git clone https://github.com/mdabdulbasheed/NH44.git
 cd NH44
 python -m http.server 8000
-# then open http://localhost:8000
+# open http://localhost:8000
 ```
 
-Opening `index.html` directly in a browser also works; a local server
-is only recommended so the map tiles and images load consistently.
+## 🛠️ Tech Stack
 
-## Project structure
+| Layer | Technology |
+|---|---|
+| Structure | HTML5 |
+| Styling | CSS3 — gradients, glassmorphism hero, responsive grid |
+| Logic | Vanilla JavaScript (no framework) |
+| Map | [Leaflet.js](https://leafletjs.com/) + [OpenStreetMap](https://www.openstreetmap.org/) |
+| Hosting | GitHub Pages |
+
+## 📁 Project Structure
 
 ```
 NH44/
 ├── index.html    # page structure and content sections
-├── style.css     # styling and responsive layout
+├── style.css     # modern highway theme, hero, cards, responsive layout
 ├── script.js     # state data, search, modal, timeline, Leaflet map
 └── images/       # one photo per state along the route
 ```
 
-## Notes
+## 📌 Notes
 
-Distances, timings and toll figures are approximate and meant for
-exploration and planning, not navigation. Please check current road
-and toll conditions before travelling.
+Distances, timings, and toll figures are approximate — made for
+exploration and fun, not navigation. Please check current road and
+toll conditions before travelling.
 
-## Author
+## 👨‍💻 Author
 
 **Md Abdul Basheed** — MCA student, Hyderabad, India.
 More projects: [github.com/mdabdulbasheed](https://github.com/mdabdulbasheed)
 
-## Licence
+## 📄 Licence
 
 Apache License 2.0 — see [LICENSE](LICENSE).
+
+<div align="center">
+
+⭐ *If you enjoyed the journey, consider giving this repo a star!* ⭐
+
+</div>

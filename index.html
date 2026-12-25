@@ -17,8 +17,13 @@
 <body>
 
 <header class="site-header">
+  <div class="hero-badge">🛣️ INDIA'S LONGEST HIGHWAY</div>
   <h1>NH-44 Journey Explorer</h1>
-  <p class="subtitle">Srinagar → Kanyakumari | India’s Longest Highway</p>
+  <p class="subtitle">One road. Twelve states. Srinagar to Kanyakumari.</p>
+  <div class="route-strip">
+    <span>Srinagar</span><i>→</i><span>Delhi</span><i>→</i><span>Nagpur</span><i>→</i><span>Hyderabad</span><i>→</i><span>Bengaluru</span><i>→</i><span>Kanyakumari</span>
+  </div>
+  <a class="hero-btn" href="#map">Explore the route ↓</a>
 </header>
 
 <main>
@@ -31,11 +36,19 @@
         <div class="distance-value"><span id="totalDistance">4112</span> km</div>
       </div>
 
-      <div class="distance-divider"></div>
-
       <div class="distance-item">
         <div class="distance-label">⏱️ Estimated Time</div>
         <div class="distance-value"><span id="travelTime">~60</span> Hours</div>
+      </div>
+
+      <div class="distance-item">
+        <div class="distance-label">🗺️ States Covered</div>
+        <div class="distance-value">12</div>
+      </div>
+
+      <div class="distance-item">
+        <div class="distance-label">💰 Est. Toll (Car)</div>
+        <div class="distance-value">₹3–4k</div>
       </div>
     </div>
   </section>
@@ -61,6 +74,7 @@
       />
     </div>
 
+    <div class="table-wrap">
     <table id="statesTable">
       <thead>
         <tr>
@@ -73,6 +87,8 @@
       </thead>
       <tbody></tbody>
     </table>
+    </div>
+    <p class="table-hint">👆 Tap any state to see its photo and highlights</p>
   </section>
 
   <!-- Timeline Section -->

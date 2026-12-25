@@ -1,240 +1,372 @@
-/* ========== BASE RESET ========== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ============================================================
+   NH-44 Journey Explorer — modern highway theme
+   Srinagar → Kanyakumari · 4,112 km · 12 states
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0b1220;
+  --ink-2: #16213e;
+  --accent: #ff7a18;
+  --accent-2: #ffb347;
+  --teal: #00c2a8;
+  --paper: #f6f8fc;
+  --card: #ffffff;
+  --muted: #5b6b82;
+  --radius: 18px;
+  --shadow: 0 18px 40px rgba(11, 18, 32, 0.14);
 }
+
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(255, 122, 24, 0.16), transparent 60%),
+    radial-gradient(800px 500px at -10% 20%, rgba(0, 194, 168, 0.14), transparent 60%),
+    var(--paper);
+  color: #1c2733;
   min-height: 100vh;
-  color: #222;
 }
 
-/* ========== HEADER ========== */
+/* ---------- HERO ---------- */
 .site-header {
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
-  color: #fff;
-  padding: 30px 15px;
+  position: relative;
   text-align: center;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-}
-
-.site-header h1 {
-  font-size: 32px;
-  letter-spacing: 1px;
-}
-
-.site-header .subtitle {
-  opacity: 0.85;
-  margin-top: 6px;
-}
-
-/* ========== DISTANCE BAR ========== */
-.distance-info {
-  background: linear-gradient(135deg, #f093fb, #f5576c);
   color: #fff;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
-}
-
-.distance-container {
-  display: flex;
-  justify-content: space-around;
-  padding: 25px;
-}
-
-.distance-label {
-  font-size: 13px;
-  letter-spacing: 1px;
-  opacity: 0.9;
-}
-
-.distance-value {
-  font-size: 30px;
-  font-weight: 800;
-}
-
-/* ========== MAP ========== */
-#map {
-  height: 70vh;
-  width: 100%;
-  margin: 12px 0;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-}
-
-/* ========== SECTIONS ========== */
-section {
-  margin: 40px auto;
-  width: 95%;
-  max-width: 1100px;
-}
-
-section h2 {
-  margin-bottom: 20px;
-  font-size: 24px;
-  color: #1a1a2e;
-  border-left: 6px solid #667eea;
-  padding-left: 12px;
-}
-
-/* ========== INFO BOXES ========== */
-.info-section {
-  background: #fff;
-  border-radius: 14px;
-  padding: 30px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-}
-
-/* ========== SEARCH ========== */
-.search-container {
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.search-input {
-  width: 100%;
-  max-width: 600px;
-  padding: 12px 20px;
-  border-radius: 25px;
-  border: 2px solid #667eea;
-  outline: none;
-}
-
-/* ========== TABLE ========== */
-#statesTable {
-  width: 100%;
-  border-collapse: collapse;
-  background: #fff;
-  border-radius: 12px;
+  padding: 84px 20px 96px;
+  background:
+    linear-gradient(180deg, rgba(11, 18, 32, 0.55), rgba(11, 18, 32, 0.88)),
+    url("images/Telangana.jpg") center / cover no-repeat;
   overflow: hidden;
 }
-
-#statesTable thead {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: #fff;
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: min(720px, 86vw);
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, #fff 0 34px, transparent 34px 58px);
+  opacity: 0.85;
 }
-
-#statesTable th,
-#statesTable td {
-  padding: 16px;
-  text-align: left;
+.hero-badge {
+  display: inline-block;
+  padding: 7px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
 }
-
-#statesTable tbody tr {
-  cursor: pointer;
-  transition: background 0.2s ease;
+.site-header h1 {
+  margin-top: 20px;
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
 }
-
-#statesTable tbody tr:hover {
-  background: #f5f6ff;
+.site-header .subtitle {
+  margin-top: 12px;
+  font-size: clamp(16px, 2.6vw, 21px);
+  opacity: 0.92;
 }
-
-/* ========== TIMELINE ========== */
-.timeline-item {
+.route-strip {
+  margin: 28px auto 0;
   display: flex;
-  gap: 20px;
-  margin: 20px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
 }
+.route-strip span {
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+}
+.route-strip i { color: var(--accent-2); font-style: normal; }
+.hero-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 30px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--accent), #ff9a3d);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 14px 30px rgba(255, 122, 24, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hero-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px rgba(255, 122, 24, 0.5); }
 
+/* ---------- STATS ---------- */
+.distance-info { margin-top: -44px; position: relative; z-index: 5; }
+.distance-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.distance-item {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--accent);
+  transition: transform 0.2s ease;
+}
+.distance-item:nth-child(2) { border-top-color: var(--teal); }
+.distance-item:nth-child(3) { border-top-color: #4f7cff; }
+.distance-item:nth-child(4) { border-top-color: #e5488c; }
+.distance-item:hover { transform: translateY(-4px); }
+.distance-label { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+.distance-value { margin-top: 6px; font-size: 32px; font-weight: 900; color: var(--ink); }
+
+/* ---------- LAYOUT / SECTIONS ---------- */
+section { margin: 44px auto; width: 95%; max-width: 1100px; }
+section h2 {
+  margin-bottom: 20px;
+  font-size: clamp(23px, 4vw, 30px);
+  font-weight: 900;
+  color: var(--ink);
+}
+section h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.section-note { color: var(--muted); margin-bottom: 18px; }
+.info-section {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+.info-section p { line-height: 1.7; color: #334155; }
+.info-section ul { margin: 16px 0 0 20px; line-height: 2; color: #334155; }
+
+/* ---------- MAP ---------- */
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 4px solid #fff;
+}
+#map { width: 100%; height: 100%; }
+#mapOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 18, 32, 0.45);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  transition: opacity 0.3s ease;
+}
+#mapOverlay.hidden { opacity: 0; pointer-events: none; }
+
+/* ---------- SEARCH + TABLE ---------- */
+.search-container { margin-bottom: 18px; text-align: center; }
+.search-input {
+  width: 100%;
+  max-width: 620px;
+  padding: 15px 24px;
+  border-radius: 99px;
+  border: 2px solid #dbe4f0;
+  background: #fff;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 8px 24px rgba(11, 18, 32, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-input:focus { border-color: var(--accent); box-shadow: 0 8px 28px rgba(255, 122, 24, 0.25); }
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+#statesTable { width: 100%; min-width: 680px; border-collapse: collapse; background: #fff; }
+#statesTable thead { background: linear-gradient(135deg, var(--ink), var(--ink-2)); color: #fff; }
+#statesTable th, #statesTable td { padding: 16px 18px; text-align: left; }
+#statesTable tbody tr { cursor: pointer; border-top: 1px solid #edf1f7; transition: background 0.15s ease; }
+#statesTable tbody tr:nth-child(even) { background: #f8fafc; }
+#statesTable tbody tr:hover { background: #fff3e8; }
+.table-hint { margin-top: 12px; text-align: center; color: var(--muted); font-size: 14px; }
+
+/* ---------- TIMELINE ---------- */
+#timelineContainer { position: relative; padding-left: 8px; }
+#timelineContainer::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(180deg, var(--accent) 0 14px, transparent 14px 24px);
+}
+.timeline-item { display: flex; gap: 20px; margin: 18px 0; align-items: center; }
 .timeline-marker {
-  width: 16px;
-  height: 16px;
-  background: #667eea;
+  flex: 0 0 auto;
+  width: 17px; height: 17px;
+  margin-left: 0;
+  background: #fff;
+  border: 4px solid var(--accent);
   border-radius: 50%;
-  margin-top: 6px;
+  z-index: 1;
 }
-
 .timeline-content {
-  background: #f7f8ff;
-  padding: 15px;
-  border-radius: 8px;
+  flex: 1;
+  background: #f8fafc;
+  border: 1px solid #edf1f7;
+  padding: 15px 20px;
+  border-radius: 14px;
+  font-size: 17px;
+  transition: transform 0.15s ease, background 0.15s ease;
 }
+.timeline-content:hover { transform: translateX(4px); background: #fff3e8; }
 
-/* ========== REST STOPS ========== */
+/* ---------- REST STOPS ---------- */
 .rest-stops-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
 }
-
 .rest-stop-card {
-  background: #f7f8ff;
-  padding: 20px;
-  border-radius: 10px;
-  border-left: 4px solid #667eea;
+  background: linear-gradient(150deg, #fff, #f2f6ff);
+  border: 1px solid #e6edf7;
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.rest-stop-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.rest-stop-card h4 { font-size: 19px; color: var(--ink); margin-bottom: 6px; }
+.rest-stop-card p { color: var(--muted); }
+
+/* ---------- TOLL ---------- */
+#tollInfo {
+  margin-top: 16px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff3e8, #ffe7d1);
+  border: 1px dashed var(--accent);
+  font-size: 18px;
+  color: #7a3a05;
 }
 
-/* ========== MODAL ========== */
+/* ---------- MODAL ---------- */
 .modal {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  background: rgba(11, 18, 32, 0.65);
+  backdrop-filter: blur(4px);
 }
-
 .modal-content {
+  position: relative;
   background: #fff;
-  max-width: 600px;
-  margin: 8% auto;
+  max-width: 620px;
+  width: calc(100% - 32px);
+  margin: 6vh auto;
   padding: 30px;
-  border-radius: 14px;
+  border-radius: 22px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  max-height: 88vh;
+  overflow-y: auto;
 }
+.modal-content h2 { margin-bottom: 16px; color: var(--ink); }
+.modal-content .state-image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+.modal-content p { line-height: 1.7; margin-bottom: 8px; color: #334155; }
+.close {
+  position: absolute;
+  top: 14px; right: 18px;
+  width: 38px; height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1f5f9;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.close:hover { background: #ffe7d1; transform: rotate(90deg); }
 
-/* ========== FOOTER ========== */
+/* ---------- SCROLL BUTTON + FOOTER ---------- */
+.scroll-top-btn {
+  display: none;
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 900;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--accent), #ff9a3d);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(255, 122, 24, 0.4);
+}
 .footer {
-  background: linear-gradient(135deg, #1a1a2e, #16213e);
-  color: #ccc;
-  padding: 50px 20px;
+  margin-top: 70px;
+  background: linear-gradient(160deg, var(--ink), var(--ink-2));
+  color: #cbd5e1;
+  padding: 56px 20px 34px;
 }
-
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 34px;
+}
+.footer h4 { color: #fff; margin-bottom: 14px; font-size: 18px; }
+.footer ul { list-style: none; line-height: 2.1; }
+.footer a { color: #cbd5e1; text-decoration: none; }
+.footer a:hover { color: var(--accent-2); }
 .footer-bottom {
+  max-width: 1100px;
+  margin: 36px auto 0;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   text-align: center;
-  margin-top: 20px;
   font-size: 14px;
 }
 
-/* ========== RESPONSIVE ========== */
+/* ---------- RESPONSIVE ---------- */
 @media (max-width: 768px) {
-  .distance-container {
-    flex-direction: column;
-    gap: 15px;
-  }
+  .site-header { padding: 64px 16px 84px; }
+  .distance-container { grid-template-columns: repeat(2, 1fr); }
+  .distance-value { font-size: 26px; }
+  .info-section { padding: 24px 20px; }
+  .map-wrapper { height: 56vh; }
 }
-/* ========== MAP OVERLAY ========== */
-.map-wrapper {
-  position: relative;
-  width: 100%;
-  height: 70vh; /* SAME as map */
-}
-
-#map {
-  width: 100%;
-  height: 100%;
-}
-
-#mapOverlay {
-  position: absolute;
-  inset: 0; /* 🔥 KEY LINE */
-  z-index: 500;
-
-  background: rgba(0, 0, 0, 0.35);
-  color: white;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 20px;
-  font-weight: 600;
-  cursor: pointer;
-
-  backdrop-filter: blur(2px);
-  transition: opacity 0.3s ease;
-}
-
-#mapOverlay.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
