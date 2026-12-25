@@ -169,7 +169,7 @@ function initMap() {
   L.control.layers(
     { "🛣️ Streets": streets, "🛰️ Satellite": satellite, "⛰️ Terrain": terrain, "🌙 Dark": dark },
     null,
-    { position: "topright", collapsed: false }
+    { position: "topright", collapsed: true }
   ).addTo(map);
 
   // ---- Glowing animated route: halo + solid line + moving dashes ----

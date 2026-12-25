@@ -510,3 +510,13 @@ section h2::after {
   animation: car-bob 0.5s ease-in-out infinite alternate;
 }
 @keyframes car-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+
+/* Small screens: keep the map itself visible */
+@media (max-width: 640px) {
+  .map-legend { display: none; }
+  .city-pin-label { font-size: 10px; padding: 1px 6px; }
+  .journey-progress { flex-wrap: wrap; }
+  .journey-progress-bar { flex-basis: 100%; }
+}
+.journey-progress { color: var(--ink); }
+section h2 { color: var(--ink); }
