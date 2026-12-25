@@ -141,6 +141,7 @@ function initMap() {
   const route = routeStops.map(s => [s.lat, s.lng]);
 
   const map = L.map("map", {
+    zoomControl: false,
     scrollWheelZoom: false,
     doubleClickZoom: true,
     maxBounds: [[5, 66], [38, 100]],
