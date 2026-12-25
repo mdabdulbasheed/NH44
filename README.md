@@ -106,6 +106,11 @@ toll conditions before travelling.
 **Md Abdul Basheed** — MCA student, Hyderabad, India.
 More projects: [github.com/mdabdulbasheed](https://github.com/mdabdulbasheed)
 
+Photo note: the Haryana photo (Morni Hills) is from Wikimedia
+Commons by Manojkhurana, CC BY-SA 3.0. Other state photos are
+landmarks of each state; captions on the site say which are on
+NH-44 itself and which are state landmarks off the route.
+
 ## 📄 Licence
 
 Apache License 2.0 — see [LICENSE](LICENSE).

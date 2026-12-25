@@ -520,3 +520,4 @@ section h2::after {
 }
 .journey-progress { color: var(--ink); }
 section h2 { color: var(--ink); }
+.photo-caption { font-size: 13px; color: var(--muted); margin-top: -8px; }
