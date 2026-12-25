@@ -28,9 +28,14 @@ national highway and the backbone of the North–South Corridor.
 
 ## ✨ Features
 
-- 🗺️ **Interactive route map** — Leaflet + OpenStreetMap, with the NH-44
-  corridor drawn from Srinagar to Kanyakumari and click-to-activate
-  scrolling protection
+- 🗺️ **Interactive route map** — glowing animated route through 23
+  waypoints from Srinagar to Kanyakumari, labelled emoji pins for major
+  stops, popups, legend, and click-to-activate scrolling protection
+- 🛰️ **Four map styles** — Streets, Satellite, Terrain, and Dark,
+  switchable from the layers control
+- 🚗 **Play the journey** — an animated car drives the full 4,112 km
+  route with a live progress bar and nearest-city readout, plus a
+  fullscreen map mode
 - 🏙️ **States & capitals explorer** — all 12 states/UTs with specialties
   and descriptions, in a searchable table
 - 🔍 **Live search** — filter states and capitals as you type

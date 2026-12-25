@@ -108,61 +108,207 @@ function buildRestStops() {
 }
 
 // ---------------- MAP ----------------
+// Major waypoints along NH-44, north to south. `major` stops get a
+// labelled pin; the rest are small dots so the route hugs the real
+// corridor instead of cutting straight lines across the map.
+const routeStops = [
+  { city: "Srinagar",    lat: 34.0837, lng: 74.7973, major: true,  icon: "🏔️", note: "Northern start of NH-44" },
+  { city: "Jammu",       lat: 32.7266, lng: 74.8570 },
+  { city: "Pathankot",   lat: 32.2643, lng: 75.6421 },
+  { city: "Jalandhar",   lat: 31.3260, lng: 75.5762 },
+  { city: "Ludhiana",    lat: 30.9010, lng: 75.8573 },
+  { city: "Ambala",      lat: 30.3782, lng: 76.7767 },
+  { city: "Karnal",      lat: 29.6857, lng: 76.9905 },
+  { city: "Delhi",       lat: 28.6139, lng: 77.2090, major: true,  icon: "🏛️", note: "Capital of India" },
+  { city: "Agra",        lat: 27.1767, lng: 78.0081, major: true,  icon: "🕌", note: "Home of the Taj Mahal" },
+  { city: "Gwalior",     lat: 26.2183, lng: 78.1828 },
+  { city: "Jhansi",      lat: 25.4484, lng: 78.5685 },
+  { city: "Sagar",       lat: 23.8388, lng: 78.7378 },
+  { city: "Seoni",       lat: 22.0924, lng: 79.5450 },
+  { city: "Nagpur",      lat: 21.1458, lng: 79.0882, major: true,  icon: "🍊", note: "Orange City, centre of India" },
+  { city: "Adilabad",    lat: 19.6641, lng: 78.5320 },
+  { city: "Hyderabad",   lat: 17.3850, lng: 78.4867, major: true,  icon: "💻", note: "Tech hub of Telangana" },
+  { city: "Kurnool",     lat: 15.8281, lng: 78.0373 },
+  { city: "Anantapur",   lat: 14.6819, lng: 77.6006 },
+  { city: "Bengaluru",   lat: 12.9716, lng: 77.5946, major: true,  icon: "🚀", note: "India's Silicon Valley" },
+  { city: "Hosur",       lat: 12.7409, lng: 77.8253 },
+  { city: "Salem",       lat: 11.6643, lng: 78.1460 },
+  { city: "Madurai",     lat: 9.9252,  lng: 78.1198, major: true,  icon: "🛕", note: "Temple city of Tamil Nadu" },
+  { city: "Kanyakumari", lat: 8.0883,  lng: 77.5385, major: true,  icon: "🌊", note: "Southern tip of India" }
+];
+
 function initMap() {
+  const route = routeStops.map(s => [s.lat, s.lng]);
+
   const map = L.map("map", {
-    center: [22.5, 78.9],
-    zoom: 5,
-    minZoom: 5,
-    maxZoom: 8,
-
     scrollWheelZoom: false,
-    touchZoom: false,
     doubleClickZoom: true,
+    maxBounds: [[5, 66], [38, 100]],
+    maxBoundsViscosity: 0.9
+  });
+  map.fitBounds(route, { padding: [30, 30] });
+  L.control.zoom({ position: "topright" }).addTo(map);
+  L.control.scale({ imperial: false, position: "bottomright" }).addTo(map);
 
-    maxBounds: [
-      [6, 68],
-      [37, 98]
-    ],
-    maxBoundsViscosity: 1.0
+  // ---- Basemaps: streets / satellite / terrain / dark ----
+  const streets = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "© OpenStreetMap contributors", maxZoom: 18
+  });
+  const satellite = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    { attribution: "Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics", maxZoom: 18 }
+  );
+  const terrain = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+    attribution: "© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)", maxZoom: 15
+  });
+  const dark = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    attribution: "© OpenStreetMap contributors © CARTO", maxZoom: 18
+  });
+  streets.addTo(map);
+  L.control.layers(
+    { "🛣️ Streets": streets, "🛰️ Satellite": satellite, "⛰️ Terrain": terrain, "🌙 Dark": dark },
+    null,
+    { position: "topright", collapsed: false }
+  ).addTo(map);
+
+  // ---- Glowing animated route: halo + solid line + moving dashes ----
+  L.polyline(route, { color: "#ff7a18", weight: 13, opacity: 0.25, lineCap: "round" }).addTo(map);
+  L.polyline(route, { color: "#e8590c", weight: 5, opacity: 0.95, lineCap: "round" }).addTo(map);
+  L.polyline(route, {
+    color: "#ffffff", weight: 2, opacity: 0.9,
+    dashArray: "2 14", lineCap: "round", className: "route-flow"
+  }).addTo(map);
+
+  // ---- Stop markers ----
+  routeStops.forEach(stop => {
+    if (stop.major) {
+      const pin = L.divIcon({
+        className: "city-pin-wrap",
+        html: `<div class="city-pin"><span>${stop.icon}</span></div><div class="city-pin-label">${stop.city}</div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
+      });
+      L.marker([stop.lat, stop.lng], { icon: pin })
+        .addTo(map)
+        .bindPopup(`<div class="map-popup"><strong>${stop.icon} ${stop.city}</strong><br>${stop.note}</div>`);
+    } else {
+      L.circleMarker([stop.lat, stop.lng], {
+        radius: 4.5, color: "#fff", weight: 2, fillColor: "#e8590c", fillOpacity: 1
+      })
+        .addTo(map)
+        .bindTooltip(stop.city, { direction: "top", offset: [0, -6], className: "stop-tooltip" });
+    }
   });
 
-  L.control.zoom({ position: "topright" }).addTo(map);
+  // ---- Legend ----
+  const legend = L.control({ position: "bottomleft" });
+  legend.onAdd = () => {
+    const div = L.DomUtil.create("div", "map-legend");
+    div.innerHTML =
+      "<strong>NH-44</strong> · 4,112 km<br>" +
+      "🏔️ Srinagar → 🌊 Kanyakumari<br>" +
+      "<span class='legend-line'></span> Highway route<br>" +
+      "● Major stop &nbsp;·&nbsp; ○ Passing city";
+    return div;
+  };
+  legend.addTo(map);
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "© OpenStreetMap contributors",
-    noWrap: true
-  }).addTo(map);
-
-  const route = [
-    [34.0837, 74.7973],
-    [30.7333, 76.8277],
-    [28.6139, 77.2090],
-    [21.1458, 79.0882],
-    [17.3850, 78.4867],
-    [12.9716, 77.5946],
-    [8.0883, 77.5385]
-  ];
-
-  L.polyline(route, {
-    color: "#ff0000",
-    weight: 4,
-    dashArray: "6 6"
-  }).addTo(map);
-
-  // 🔒 Click-to-activate logic
+  // ---- Click-to-activate overlay ----
   const overlay = document.getElementById("mapOverlay");
-
-  overlay.addEventListener("click", () => {
+  const activate = () => {
     overlay.classList.add("hidden");
     map.scrollWheelZoom.enable();
     map.dragging.enable();
-  });
-
+    map.touchZoom.enable();
+  };
+  overlay.addEventListener("click", activate);
   map.on("mouseout", () => {
+    if (journey.playing) return;
     map.scrollWheelZoom.disable();
-    map.dragging.disable();
     overlay.classList.remove("hidden");
   });
+
+  // ---- Animated journey: a car drives the whole route ----
+  const journey = { playing: false, marker: null, frame: null };
+  const playBtn = document.getElementById("playJourney");
+  const progressBox = document.getElementById("journeyProgress");
+  const progressFill = document.getElementById("journeyProgressFill");
+  const progressText = document.getElementById("journeyProgressText");
+
+  // Pre-compute segment lengths so the car moves at constant speed.
+  const points = route.map(([lat, lng]) => L.latLng(lat, lng));
+  const segments = [];
+  let totalLength = 0;
+  for (let i = 1; i < points.length; i++) {
+    const len = points[i - 1].distanceTo(points[i]);
+    segments.push({ from: points[i - 1], to: points[i], start: totalLength, len });
+    totalLength += len;
+  }
+  const positionAt = fraction => {
+    const target = fraction * totalLength;
+    const seg = segments.find(s => target <= s.start + s.len) || segments[segments.length - 1];
+    const t = seg.len === 0 ? 0 : (target - seg.start) / seg.len;
+    return L.latLng(
+      seg.from.lat + (seg.to.lat - seg.from.lat) * t,
+      seg.from.lng + (seg.to.lng - seg.from.lng) * t
+    );
+  };
+  const nearestStop = latlng =>
+    routeStops.reduce((best, s) =>
+      latlng.distanceTo([s.lat, s.lng]) < latlng.distanceTo([best.lat, best.lng]) ? s : best
+    );
+
+  function stopJourney(finished) {
+    journey.playing = false;
+    if (journey.frame) cancelAnimationFrame(journey.frame);
+    playBtn.textContent = finished ? "↻ Replay the journey" : "▶ Play the journey";
+    if (!finished) progressBox.hidden = true;
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (journey.playing) { stopJourney(false); return; }
+    activate();
+    journey.playing = true;
+    playBtn.textContent = "⏸ Stop";
+    progressBox.hidden = false;
+
+    if (!journey.marker) {
+      journey.marker = L.marker(points[0], {
+        icon: L.divIcon({ className: "car-wrap", html: "<div class='car-marker'>🚗</div>", iconSize: [40, 40], iconAnchor: [20, 20] }),
+        zIndexOffset: 1000
+      }).addTo(map);
+    }
+
+    const duration = 16000; // 16 seconds for the full 4,112 km
+    const started = performance.now();
+    const step = now => {
+      if (!journey.playing) return;
+      const fraction = Math.min((now - started) / duration, 1);
+      const pos = positionAt(fraction);
+      journey.marker.setLatLng(pos);
+      map.panTo(pos, { animate: true, duration: 0.25 });
+      const km = Math.round(fraction * 4112);
+      progressFill.style.width = `${fraction * 100}%`;
+      progressText.textContent = `${km.toLocaleString("en-IN")} / 4,112 km · near ${nearestStop(pos).city}`;
+      if (fraction < 1) {
+        journey.frame = requestAnimationFrame(step);
+      } else {
+        progressText.textContent = "🏁 4,112 km · Kanyakumari — journey complete!";
+        map.fitBounds(route, { padding: [30, 30] });
+        stopJourney(true);
+      }
+    };
+    journey.frame = requestAnimationFrame(step);
+  });
+
+  // ---- Fullscreen ----
+  document.getElementById("fullscreenMap").addEventListener("click", () => {
+    const wrapper = document.getElementById("mapWrapper");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (wrapper.requestFullscreen) wrapper.requestFullscreen();
+    setTimeout(() => map.invalidateSize(), 350);
+  });
+  document.addEventListener("fullscreenchange", () => setTimeout(() => map.invalidateSize(), 200));
 
   return map;
 }

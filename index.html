@@ -55,8 +55,18 @@
 
   <!-- Map -->
   <section>
-  <div class="map-wrapper">
-  <div id="mapOverlay">Click to activate map</div>
+  <h2>🗺️ The Route — Srinagar to Kanyakumari</h2>
+  <div class="map-controls">
+    <button id="playJourney" class="map-btn primary">▶ Play the journey</button>
+    <button id="fullscreenMap" class="map-btn">⛶ Fullscreen</button>
+    <span class="map-hint">Switch map style (Streets / Satellite / Terrain / Dark) from the layers icon on the map</span>
+  </div>
+  <div class="journey-progress" id="journeyProgress" hidden>
+    <div class="journey-progress-bar"><div id="journeyProgressFill"></div></div>
+    <span id="journeyProgressText">0 km</span>
+  </div>
+  <div class="map-wrapper" id="mapWrapper">
+  <div id="mapOverlay">🗺️ Click to activate map</div>
   <div id="map"></div>
   </div>
   </section>
