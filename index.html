@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 
 <body>
@@ -19,7 +19,7 @@
 <header class="site-header">
   <div class="hero-badge">🛣️ INDIA'S LONGEST HIGHWAY</div>
   <h1>NH-44 Journey Explorer</h1>
-  <p class="subtitle">One road. Twelve states. Srinagar to Kanyakumari.</p>
+  <p class="subtitle">One road. 13 states & UTs. Srinagar to Kanyakumari.</p>
   <div class="route-strip">
     <span>Srinagar</span><i>→</i><span>Delhi</span><i>→</i><span>Nagpur</span><i>→</i><span>Hyderabad</span><i>→</i><span>Bengaluru</span><i>→</i><span>Kanyakumari</span>
   </div>
@@ -42,13 +42,13 @@
       </div>
 
       <div class="distance-item">
-        <div class="distance-label">🗺️ States Covered</div>
-        <div class="distance-value">12</div>
+        <div class="distance-label">🗺️ States & UTs</div>
+        <div class="distance-value">13</div>
       </div>
 
       <div class="distance-item">
         <div class="distance-label">💰 Est. Toll (Car)</div>
-        <div class="distance-value">₹3–4k</div>
+        <div class="distance-value">~₹6k</div>
       </div>
     </div>
   </section>
@@ -73,7 +73,7 @@
 
   <!-- States Table -->
   <section>
-    <h2>States and Capitals Along NH-44</h2>
+    <h2>States & UTs Along NH-44</h2>
 
     <div class="search-container">
       <input
@@ -89,8 +89,9 @@
       <thead>
         <tr>
           <th>#</th>
-          <th>State</th>
+          <th>State / UT</th>
           <th>Capital</th>
+          <th>On NH-44</th>
           <th>Specialty & Resources</th>
           <th>Description</th>
         </tr>
@@ -119,7 +120,7 @@
       Estimated toll cost for a car across the NH-44 corridor.
     </p>
     <div id="tollInfo">
-      <strong>Estimated Total Toll:</strong> ₹3,000 – ₹4,000 (Car)
+      <strong>Estimated Total Toll:</strong> ~₹6,000 (Car, FASTag) — varies by route and plaza rates; check before travelling
     </div>
   </section>
 
@@ -142,8 +143,8 @@
 
     <ul>
       <li><strong>Highway:</strong> NH-44 (National Highway 44)</li>
-      <li><strong>Total Length:</strong> 4,112 km</li>
-      <li><strong>States Covered:</strong> 12</li>
+      <li><strong>Total Length:</strong> 4,112 km (officially listed; published figures vary by alignment)</li>
+      <li><strong>States & UTs Covered:</strong> 13 (including ~11 km in Himachal Pradesh and ~28 km in Rajasthan)</li>
       <li><strong>Tech Stack:</strong> HTML, CSS, JavaScript, Leaflet.js</li>
       <li><strong>Deployment:</strong> GitHub Pages</li>
     </ul>
@@ -175,8 +176,8 @@
     <div class="footer-section">
       <h4>Stats</h4>
       <p>Distance: 4,112 km</p>
-      <p>States: 12</p>
-      <p>Time: ~59 hours</p>
+      <p>States & UTs: 13</p>
+      <p>Driving time: ~60 hours</p>
     </div>
   </div>
 
@@ -196,7 +197,7 @@
 
 <!-- Scripts -->
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 # 🛣️ NH-44 Journey Explorer
 
-### One road. Twelve states. Srinagar to Kanyakumari.
+### One road. 13 states & UTs. Srinagar to Kanyakumari.
 
 An interactive journey along **National Highway 44** — India's longest
 national highway and the backbone of the North–South Corridor.
@@ -16,9 +16,9 @@ national highway and the backbone of the North–South Corridor.
 
 ![Telangana, one of the states along NH-44](images/Telangana.jpg)
 
-| 🛣️ Distance | 🗺️ States | ⏱️ Driving Time | 💰 Est. Toll |
+| 🛣️ Distance | 🗺️ States & UTs | ⏱️ Driving Time | 💰 Est. Toll |
 |:---:|:---:|:---:|:---:|
-| **4,112 km** | **12** | **~60 hours** | **₹3,000–4,000** |
+| **4,112 km** | **13** | **~60 hours** | **~₹6,000 (FASTag)** |
 
 **Srinagar → Delhi → Nagpur → Hyderabad → Bengaluru → Kanyakumari**
 
@@ -28,7 +28,7 @@ national highway and the backbone of the North–South Corridor.
 
 ## ✨ Features
 
-- 🗺️ **Interactive route map** — glowing animated route through 23
+- 🗺️ **Interactive route map** — glowing animated route through 30
   waypoints from Srinagar to Kanyakumari, labelled emoji pins for major
   stops, popups, legend, and click-to-activate scrolling protection
 - 🛰️ **Four map styles** — Streets, Satellite, Terrain, and Dark,
@@ -36,7 +36,7 @@ national highway and the backbone of the North–South Corridor.
 - 🚗 **Play the journey** — an animated car drives the full 4,112 km
   route with a live progress bar and nearest-city readout, plus a
   fullscreen map mode
-- 🏙️ **States & capitals explorer** — all 12 states/UTs with specialties
+- 🏙️ **States & capitals explorer** — all 13 states/UTs with capitals, the cities NH-44 actually passes through, and specialties
   and descriptions, in a searchable table
 - 🔍 **Live search** — filter states and capitals as you type
 - 🖼️ **State detail cards** — click any state for its photo and highlights
@@ -47,9 +47,9 @@ national highway and the backbone of the North–South Corridor.
 
 ## 🗺️ The Route
 
-> Jammu & Kashmir · Himachal Pradesh · Punjab · Haryana · Delhi ·
-> Uttar Pradesh · Madhya Pradesh · Maharashtra · Telangana ·
-> Andhra Pradesh · Karnataka · Tamil Nadu
+> Jammu & Kashmir · Himachal Pradesh (~11 km) · Punjab · Haryana · Delhi ·
+> Uttar Pradesh · Rajasthan (~28 km) · Madhya Pradesh · Maharashtra ·
+> Telangana · Andhra Pradesh · Karnataka · Tamil Nadu
 
 <div align="center">
 
@@ -94,7 +94,10 @@ NH44/
 
 ## 📌 Notes
 
-Distances, timings, and toll figures are approximate — made for
+Route and state list checked against the official NH-44 route
+description (MoRTH Gazette, Jan 2024). The 4,112 km length is the
+officially listed figure; published lengths vary by alignment.
+Timings and toll figures are approximate estimates — made for
 exploration and fun, not navigation. Please check current road and
 toll conditions before travelling.
 

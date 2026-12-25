@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a3d"/><stop offset="0.6" stop-color="#e8590c"/><stop offset="1" stop-color="#7a2e0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="600" cy="300" r="110" fill="#ffe7d1" opacity="0.9"/>
+  <path d="M0 520 L220 430 L420 500 L640 420 L860 505 L1040 445 L1200 510 L1200 675 L0 675 Z" fill="#5c2408" opacity="0.85"/>
+  <path d="M470 520 L470 360 L520 360 L520 320 L560 320 L560 360 L640 360 L640 320 L680 320 L680 360 L730 360 L730 520 Z" fill="#3d1804"/>
+  <text x="600" y="610" font-family="Segoe UI, sans-serif" font-size="44" font-weight="700" fill="#ffffff" text-anchor="middle">Rajasthan · Dholpur on NH-44</text>
+</svg>

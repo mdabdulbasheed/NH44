@@ -3,23 +3,24 @@
 // ==========================================
 
 const nh44Data = [
-  { state: "Jammu and Kashmir", capital: "Srinagar", image: "images/JammuandKashmir.jpg", specialties: "Handicrafts, Saffron, Apples", description: "Himalayan region with rich culture and scenic beauty." },
-  { state: "Himachal Pradesh", capital: "Shimla", image: "images/HimachalPradesh.jpg", specialties: "Hill Stations, Hydropower", description: "Mountain state known for tourism and orchards." },
-  { state: "Punjab", capital: "Chandigarh", image: "images/Punjab.jpg", specialties: "Agriculture, Golden Temple", description: "Granary of India with Sikh heritage." },
-  { state: "Haryana", capital: "Chandigarh", image: "images/Haryana.jpg", specialties: "Manufacturing, Automobiles", description: "Industrial state around Delhi NCR." },
-  { state: "Delhi", capital: "New Delhi", image: "images/NewDelhi.jpg", specialties: "Administration, History", description: "Capital city of India." },
-  { state: "Uttar Pradesh", capital: "Lucknow", image: "images/Uttarpradesh.jpg", specialties: "Taj Mahal, Temples", description: "Cultural and historical heartland." },
-  { state: "Madhya Pradesh", capital: "Bhopal", image: "images/MadhyaPradesh.jpg", specialties: "Wildlife, Minerals", description: "Central India, rich in heritage." },
-  { state: "Maharashtra", capital: "Mumbai", image: "images/Maharastra.jpg", specialties: "Finance, Bollywood", description: "Economic powerhouse." },
-  { state: "Telangana", capital: "Hyderabad", image: "images/Telangana.jpg", specialties: "IT, Pharma", description: "Major tech ecosystem." },
-  { state: "Andhra Pradesh", capital: "Amaravati", image: "images/AndhraPradesh.jpg", specialties: "Temples, Agriculture", description: "Cultural and spiritual hub." },
-  { state: "Karnataka", capital: "Bengaluru", image: "images/Karnataka.jpg", specialties: "IT, Aerospace", description: "India’s Silicon Valley." },
-  { state: "Tamil Nadu", capital: "Chennai", image: "images/Tamilnadu.jpg", specialties: "Automobile, Temples", description: "Industrial and cultural state." }
+  { state: "Jammu and Kashmir (UT)", capital: "Srinagar (summer) / Jammu (winter)", routeCity: "Srinagar → Jammu", image: "images/JammuandKashmir.jpg", specialties: "Handicrafts, Saffron, Apples", description: "Northern start of NH-44 at Srinagar, through the Kashmir valley and Jammu." },
+  { state: "Himachal Pradesh", capital: "Shimla", routeCity: "— (only ~11 km, near Chakki River)", image: "images/HimachalPradesh.jpg", specialties: "Hill Stations, Hydropower", description: "NH-44 only clips Himachal Pradesh for about 11 km near Pathankot; no major city on this stretch." },
+  { state: "Punjab", capital: "Chandigarh (shared with Haryana)", routeCity: "Pathankot → Jalandhar → Ludhiana", image: "images/Punjab.jpg", specialties: "Agriculture, Golden Temple", description: "Granary of India; NH-44 crosses Punjab through Pathankot, Jalandhar and Ludhiana." },
+  { state: "Haryana", capital: "Chandigarh (shared with Punjab)", routeCity: "Ambala → Karnal → Panipat", image: "images/Haryana.jpg", specialties: "Manufacturing, Automobiles", description: "Industrial state; NH-44 passes Ambala, Karnal and Panipat, and again Faridabad–Palwal south of Delhi." },
+  { state: "Delhi (NCT)", capital: "New Delhi", routeCity: "Delhi", image: "images/NewDelhi.jpg", specialties: "Administration, History", description: "Capital of India; NH-44 crosses Delhi for about 15 km." },
+  { state: "Uttar Pradesh", capital: "Lucknow", routeCity: "Mathura → Agra, and Jhansi → Lalitpur", image: "images/Uttarpradesh.jpg", specialties: "Taj Mahal, Temples", description: "NH-44 enters UP at Mathura–Agra, and again at Jhansi–Lalitpur further south." },
+  { state: "Rajasthan", capital: "Jaipur", routeCity: "Dholpur (only ~28 km)", image: "images/Rajasthan.svg", specialties: "Forts, Palaces, Tourism", description: "NH-44 crosses Rajasthan only briefly, through Dholpur between Agra and Gwalior." },
+  { state: "Madhya Pradesh", capital: "Bhopal", routeCity: "Gwalior → Sagar → Seoni", image: "images/MadhyaPradesh.jpg", specialties: "Wildlife, Minerals", description: "Long central stretch through Gwalior, Sagar, Narsinghpur, Lakhnadon and Seoni." },
+  { state: "Maharashtra", capital: "Mumbai", routeCity: "Nagpur", image: "images/Maharastra.jpg", specialties: "Finance, Bollywood", description: "NH-44 passes through Nagpur in eastern Maharashtra (Mumbai is not on NH-44)." },
+  { state: "Telangana", capital: "Hyderabad", routeCity: "Adilabad → Nizamabad → Hyderabad", image: "images/Telangana.jpg", specialties: "IT, Pharma", description: "Major tech ecosystem; NH-44 runs Adilabad–Nizamabad–Hyderabad and south towards Kurnool." },
+  { state: "Andhra Pradesh", capital: "Amaravati", routeCity: "Kurnool → Anantapur", image: "images/AndhraPradesh.jpg", specialties: "Temples, Agriculture", description: "NH-44 crosses Andhra Pradesh through Kurnool and Anantapur in the Rayalaseema region." },
+  { state: "Karnataka", capital: "Bengaluru", routeCity: "Bengaluru", image: "images/Karnataka.jpg", specialties: "IT, Aerospace", description: "India's Silicon Valley; NH-44 passes through Bengaluru towards Hosur." },
+  { state: "Tamil Nadu", capital: "Chennai", routeCity: "Hosur → Salem → Madurai → Kanyakumari", image: "images/Tamilnadu.jpg", specialties: "Automobiles, Temples", description: "Final stretch: Hosur, Krishnagiri, Dharmapuri, Salem, Karur, Dindigul, Madurai and Tirunelveli, ending at Kanyakumari." }
 ];
 
 const timelineStops = [
-  "Srinagar", "Chandigarh", "Delhi", "Gwalior",
-  "Nagpur", "Hyderabad", "Bengaluru", "Kanyakumari"
+  "Srinagar", "Jammu", "Delhi", "Agra", "Gwalior",
+  "Nagpur", "Hyderabad", "Bengaluru", "Madurai", "Kanyakumari"
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -42,6 +43,7 @@ function populateTable() {
       <td>${index + 1}</td>
       <td><strong>${s.state}</strong></td>
       <td>${s.capital}</td>
+      <td>${s.routeCity}</td>
       <td>${s.specialties}</td>
       <td>${s.description}</td>
     `;
@@ -56,6 +58,7 @@ function openModal(state) {
   document.getElementById("modalBody").innerHTML = `
     <img src="${state.image}" class="state-image" />
     <p><strong>Capital:</strong> ${state.capital}</p>
+    <p><strong>On NH-44:</strong> ${state.routeCity}</p>
     <p><strong>Specialties:</strong> ${state.specialties}</p>
     <p>${state.description}</p>
   `;
@@ -119,21 +122,28 @@ const routeStops = [
   { city: "Ludhiana",    lat: 30.9010, lng: 75.8573 },
   { city: "Ambala",      lat: 30.3782, lng: 76.7767 },
   { city: "Karnal",      lat: 29.6857, lng: 76.9905 },
+  { city: "Panipat",     lat: 29.3909, lng: 76.9635 },
   { city: "Delhi",       lat: 28.6139, lng: 77.2090, major: true,  icon: "🏛️", note: "Capital of India" },
+  { city: "Mathura",     lat: 27.4924, lng: 77.6737 },
   { city: "Agra",        lat: 27.1767, lng: 78.0081, major: true,  icon: "🕌", note: "Home of the Taj Mahal" },
+  { city: "Dholpur",     lat: 26.7025, lng: 77.8936 },
   { city: "Gwalior",     lat: 26.2183, lng: 78.1828 },
   { city: "Jhansi",      lat: 25.4484, lng: 78.5685 },
   { city: "Sagar",       lat: 23.8388, lng: 78.7378 },
   { city: "Seoni",       lat: 22.0924, lng: 79.5450 },
   { city: "Nagpur",      lat: 21.1458, lng: 79.0882, major: true,  icon: "🍊", note: "Orange City, centre of India" },
   { city: "Adilabad",    lat: 19.6641, lng: 78.5320 },
+  { city: "Nizamabad",   lat: 18.6725, lng: 78.0941 },
   { city: "Hyderabad",   lat: 17.3850, lng: 78.4867, major: true,  icon: "💻", note: "Tech hub of Telangana" },
   { city: "Kurnool",     lat: 15.8281, lng: 78.0373 },
   { city: "Anantapur",   lat: 14.6819, lng: 77.6006 },
   { city: "Bengaluru",   lat: 12.9716, lng: 77.5946, major: true,  icon: "🚀", note: "India's Silicon Valley" },
   { city: "Hosur",       lat: 12.7409, lng: 77.8253 },
+  { city: "Krishnagiri", lat: 12.5186, lng: 78.2137 },
+  { city: "Dharmapuri",  lat: 12.1277, lng: 78.1579 },
   { city: "Salem",       lat: 11.6643, lng: 78.1460 },
   { city: "Madurai",     lat: 9.9252,  lng: 78.1198, major: true,  icon: "🛕", note: "Temple city of Tamil Nadu" },
+  { city: "Tirunelveli", lat: 8.7139,  lng: 77.7567 },
   { city: "Kanyakumari", lat: 8.0883,  lng: 77.5385, major: true,  icon: "🌊", note: "Southern tip of India" }
 ];
 
